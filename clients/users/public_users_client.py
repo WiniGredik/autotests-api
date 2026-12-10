@@ -1,19 +1,27 @@
-"""Публичный API клиент для эндпоинта /api/v1/users (методы без авторизации)."""
-
 from typing import TypedDict
 
 from httpx import Response
 
 from clients.api_client import APIClient
+from clients.public_http_builder import get_public_http_client
+
+
+# Добавили описание структуры пользователя
+class User(TypedDict):
+    """
+    Описание структуры пользователя.
+    """
+    id: str
+    email: str
+    lastName: str
+    firstName: str
+    middleName: str
 
 
 class CreateUserRequestDict(TypedDict):
-    """Структура запроса на создание пользователя.
-
-    Ключи в camelCase — как требует API (конвертация полей будет позже,
-    при знакомстве с Pydantic).
     """
-
+    Описание структуры запроса на создание пользователя.
+    """
     email: str
     password: str
     lastName: str
@@ -21,21 +29,44 @@ class CreateUserRequestDict(TypedDict):
     middleName: str
 
 
-class PublicUsersClient(APIClient):
-    """Клиент публичных методов /api/v1/users, не требующих авторизации.
+# Добавили описание структуры ответа создания пользователя
+class CreateUserResponseDict(TypedDict):
+    """
+    Описание структуры ответа создания пользователя.
+    """
+    user: User
 
-    Наследует get/post/patch/delete от APIClient (extend — добавляет
-    предметный метод create_user_api поверх базового клиента).
+
+class PublicUsersClient(APIClient):
+    """
+    Клиент для работы с /api/v1/users
     """
 
     def create_user_api(self, request: CreateUserRequestDict) -> Response:
-        """Создаёт пользователя через POST-запрос к /api/v1/users.
+        """
+        Метод создает пользователя.
 
-        :param request: Словарь с данными пользователя (email, password,
-            lastName, firstName, middleName); email должен быть случайным
-            значением (например, через tools.fakers.get_random_email),
-            чтобы избежать конфликтов «User with email ... already exists».
+        :param request: Словарь с email, password, lastName, firstName, middleName.
         :return: Ответ от сервера в виде объекта httpx.Response
-            (при успехе — {"user": {id, email, lastName, firstName, middleName}}).
         """
         return self.post("/api/v1/users", json=request)
+
+    # Добавили новый метод
+    def create_user(self, request: CreateUserRequestDict) -> CreateUserResponseDict:
+        """
+        Метод создает пользователя.
+
+        :param request: Словарь с email, password, lastName, firstName, middleName.
+        :return: Ответ от сервера в виде объекта httpx.Response
+        """
+        response = self.create_user_api(request)
+        return response.json()
+
+
+def get_public_users_client() -> PublicUsersClient:
+    """
+    Функция создаёт экземпляр PublicUsersClient с уже настроенным HTTP-клиентом.
+
+    :return: Готовый к использованию PublicUsersClient.
+    """
+    return PublicUsersClient(client=get_public_http_client())
