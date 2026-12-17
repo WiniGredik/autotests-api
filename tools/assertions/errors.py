@@ -1,4 +1,4 @@
-from clients.errors_schema import ValidationErrorSchema, ValidationErrorResponseSchema
+from clients.errors_schema import InternalErrorResponseSchema, ValidationErrorSchema, ValidationErrorResponseSchema
 from tools.assertions.base import assert_equal, assert_length
 
 
@@ -33,3 +33,14 @@ def assert_validation_error_response(
 
     for index, detail in enumerate(expected.details):
         assert_validation_error(actual.details[index], detail)
+
+
+def assert_internal_error_response(actual: InternalErrorResponseSchema, expected: InternalErrorResponseSchema):
+    """
+    Проверяет, что ответ внутренней ошибки соответствует ожидаемому. Например, ошибки 404 (Exercise not found).
+
+    :param actual: Фактический ответ внутренней ошибки.
+    :param expected: Ожидаемый ответ внутренней ошибки.
+    :raises AssertionError: Если значения полей не совпадают.
+    """
+    assert_equal(actual.details, expected.details, "details")
