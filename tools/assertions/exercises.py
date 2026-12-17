@@ -7,7 +7,7 @@ from clients.exercises.exercises_schema import (
     UpdateExerciseRequestSchema,
     UpdateExerciseResponseSchema,
 )
-from tools.assertions.base import assert_equal
+from tools.assertions.base import assert_equal, assert_length
 from tools.assertions.errors import assert_internal_error_response
 
 
@@ -82,3 +82,17 @@ def assert_exercise_not_found_response(actual: InternalErrorResponseSchema):
     """
     expected = InternalErrorResponseSchema(details="Exercise not found")
     assert_internal_error_response(actual, expected)
+
+
+def assert_get_exercises_response(actual: GetExercisesResponseSchema, expected: list[ExerciseSchema]):
+    """
+    Проверяет, что ответ на получение списка заданий содержит ожидаемые задания.
+
+    :param actual: Фактический ответ списка заданий.
+    :param expected: Список ожидаемых заданий.
+    :raises AssertionError: Если список заданий или поля заданий не совпадают.
+    """
+    assert_length(actual.exercises, expected, "exercises")
+
+    for index, exercise in enumerate(expected):
+        assert_exercise(actual.exercises[index], exercise)
