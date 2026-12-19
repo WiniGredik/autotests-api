@@ -10,9 +10,24 @@ from tools.assertions.authentication import assert_login_response
 from tools.assertions.base import assert_status_code
 from tools.assertions.schema import validate_json_schema
 
+import allure
+from allure_commons.types import Severity
+from tools.allure.epics import AllureEpic
+from tools.allure.features import AllureFeature
+from tools.allure.stories import AllureStory
+from tools.allure.tags import AllureTag
+
 
 @pytest.mark.regression  # Добавили маркировку regression
 @pytest.mark.authentication  # Добавили маркировку authentication
+@allure.tag(AllureTag.REGRESSION, AllureTag.AUTHENTICATION)
+@allure.epic(AllureEpic.LMS)
+@allure.feature(AllureFeature.AUTHENTICATION)
+@allure.parent_suite(AllureEpic.LMS)
+@allure.suite(AllureFeature.AUTHENTICATION)
+@allure.story(AllureStory.LOGIN)
+@allure.title("Login with correct email and password")
+@allure.severity(Severity.BLOCKER)
 def test_login():
     # Инициализируем клиентов: для создания пользователя и для аутентификации
     public_users_client = get_public_users_client()
