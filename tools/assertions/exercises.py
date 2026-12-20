@@ -10,6 +10,9 @@ from clients.exercises.exercises_schema import (
 )
 from tools.assertions.base import assert_equal, assert_length
 from tools.assertions.errors import assert_internal_error_response
+from tools.logger import get_logger  # Импортируем функцию для создания логгера
+
+logger = get_logger("EXERCISES_ASSERTIONS")  # Создаем логгер с именем "EXERCISES_ASSERTIONS"
 
 
 @allure.step("Check create exercise response")
@@ -21,6 +24,10 @@ def assert_create_exercise_response(request: CreateExerciseRequestSchema, respon
     :param response: Данные ответа на создание задания.
     :raises AssertionError: Если поля ответа не соответствуют полям запроса.
     """
+    # Логируем факт начала проверки
+    logger.info("Check create exercise response")
+
+    # Остальной код без изменений
     assert_equal(response.exercise.title, request.title, "title")
     assert_equal(response.exercise.course_id, request.course_id, "course_id")
     assert_equal(response.exercise.max_score, request.max_score, "max_score")
@@ -39,6 +46,10 @@ def assert_exercise(actual: ExerciseSchema, expected: ExerciseSchema):
     :param expected: Ожидаемая модель задания.
     :raises AssertionError: Если поля модели задания не совпадают.
     """
+    # Логируем факт начала проверки
+    logger.info("Check exercise")
+
+    # Остальной код без изменений
     assert_equal(actual.id, expected.id, "id")
     assert_equal(actual.title, expected.title, "title")
     assert_equal(actual.course_id, expected.course_id, "course_id")
@@ -58,6 +69,10 @@ def assert_get_exercise_response(actual: GetExerciseResponseSchema, expected: Cr
     :param expected: Ожидаемый ответ создания задания.
     :raises AssertionError: Если ответы не соответствуют.
     """
+    # Логируем факт начала проверки
+    logger.info("Check get exercise response")
+
+    # Остальной код без изменений
     assert_exercise(actual.exercise, expected.exercise)
 
 
@@ -70,6 +85,10 @@ def assert_update_exercise_response(request: UpdateExerciseRequestSchema, respon
     :param response: Данные ответа на обновление задания.
     :raises AssertionError: Если поля ответа не соответствуют полям запроса.
     """
+    # Логируем факт начала проверки
+    logger.info("Check update exercise response")
+
+    # Остальной код без изменений
     assert_equal(response.exercise.title, request.title, "title")
     assert_equal(response.exercise.max_score, request.max_score, "max_score")
     assert_equal(response.exercise.min_score, request.min_score, "min_score")
@@ -86,6 +105,10 @@ def assert_exercise_not_found_response(actual: InternalErrorResponseSchema):
     :param actual: Фактический ответ внутренней ошибки.
     :raises AssertionError: Если ответ не соответствует ошибке "Exercise not found".
     """
+    # Логируем факт начала проверки
+    logger.info("Check exercise not found response")
+
+    # Остальной код без изменений
     expected = InternalErrorResponseSchema(details="Exercise not found")
     assert_internal_error_response(actual, expected)
 
@@ -99,6 +122,10 @@ def assert_get_exercises_response(actual: GetExercisesResponseSchema, expected: 
     :param expected: Список ожидаемых заданий.
     :raises AssertionError: Если список заданий или поля заданий не совпадают.
     """
+    # Логируем факт начала проверки
+    logger.info("Check get exercises response")
+
+    # Остальной код без изменений
     assert_length(actual.exercises, expected, "exercises")
 
     for index, exercise in enumerate(expected):
