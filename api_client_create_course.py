@@ -1,6 +1,7 @@
 """Скрипт создания курса через API-клиенты со случайной генерацией данных: пользователь -> файл -> курс."""
 
 from clients.courses.courses_client import get_courses_client
+from config import settings
 from clients.courses.courses_schema import CreateCourseRequestSchema
 from clients.files.files_client import get_files_client
 from clients.files.files_schema import CreateFileRequestSchema
@@ -23,7 +24,7 @@ courses_client = get_courses_client(authentication_user)
 
 # upload_file не генерируется — путь передаём явно; filename/directory генерируются в модели
 create_file_request = CreateFileRequestSchema(
-    upload_file="./testdata/files/image.png"
+    upload_file=settings.test_data.image_png_file
 )
 create_file_response = files_client.create_file(create_file_request)
 print('Create file data:', create_file_response)

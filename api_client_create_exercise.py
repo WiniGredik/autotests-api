@@ -1,6 +1,7 @@
 """Скрипт создания задания через API-клиенты на Pydantic-моделях со случайной генерацией данных: пользователь -> файл -> курс -> задание."""
 
 from clients.courses.courses_client import get_courses_client
+from config import settings
 from clients.courses.courses_schema import CreateCourseRequestSchema
 from clients.exercises.exercises_client import get_exercises_client
 from clients.exercises.exercises_schema import CreateExerciseRequestSchema
@@ -27,7 +28,7 @@ exercises_client = get_exercises_client(authentication_user)
 
 # upload_file — не генерируемое поле (путь к файлу), передаём явно
 create_file_request = CreateFileRequestSchema(
-    upload_file="./testdata/files/image.png"
+    upload_file=settings.test_data.image_png_file
 )
 create_file_response = files_client.create_file(create_file_request)
 print('Create file data:', create_file_response)
